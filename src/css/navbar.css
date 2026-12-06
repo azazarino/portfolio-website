@@ -10,6 +10,10 @@
     padding: 0 20px;
     box-shadow: 50px 2px 5px rgba(0, 0, 0, 0.1);
     background-color: var(--div-color);
+    transition:
+        background-color var(--theme-transition-duration) var(--theme-transition-easing),
+        color var(--theme-transition-duration) var(--theme-transition-easing),
+        box-shadow var(--theme-transition-duration) var(--theme-transition-easing);
 }
 
 .navbar-links {
@@ -21,6 +25,7 @@
     margin-right: 30px;
     border: 10px solid transparent;
     background-color: transparent;
+    color: var(--text-color);
 }
 
 .navbar-options {

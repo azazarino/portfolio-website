@@ -7,7 +7,7 @@
   top: 100%;
   left: 0;
   background-color: var(--background-color);
-  border: 1px solid #ddd;
+  border: 1px solid var(--border-color);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
   padding: 1rem;
   z-index: 1001;
@@ -15,6 +15,10 @@
   flex-direction: column;
   gap: 0.5rem;
   animation: expand 0.3s ease;
+  transition:
+    background-color var(--theme-transition-duration) var(--theme-transition-easing),
+    border-color var(--theme-transition-duration) var(--theme-transition-easing),
+    box-shadow var(--theme-transition-duration) var(--theme-transition-easing);
 }
 
 .dropdown-btn {
@@ -23,7 +27,9 @@
   color: var(--text-color);
   background-color:var(--button-color);
   border-radius: 4px;
-  transition: background-color 0.2s;
+  transition:
+    background-color var(--theme-transition-duration) var(--theme-transition-easing),
+    color var(--theme-transition-duration) var(--theme-transition-easing);
 }
 
 .dropdown-btn:hover {

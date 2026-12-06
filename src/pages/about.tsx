@@ -1,5 +1,6 @@
 import "../css/about.css";
 import { Element } from "react-scroll";
+import { workExperience } from "../service/experience";
 
 function About() {
 
@@ -28,7 +29,7 @@ function About() {
                     <h1>About</h1>
                     <div className="me-div">
                         <h2>Who am i?</h2>
-                        <p>I am a 23-year-old Master’s student in Computer Science, specializing in Artificial Intelligence and Machine Learning, with strong interests in embedded systems, cybersecurity, and web development.</p>
+                        <p>I am a 24-year-old Master’s student in Computer Science, specializing in Artificial Intelligence and Machine Learning, with strong interests in embedded systems, cybersecurity, and web development.</p>
                         <p>Through my university studies, I have worked on a variety of projects that strengthened my programming skills and deepened my understanding of software development.
                             A selection of these projects is presented below.</p>
                         <p>Outside of my academic work, I actively explore new technologies, particularly those related to embedded systems and continuously develop new skills.</p>
@@ -46,6 +47,37 @@ function About() {
                         <p>Msc. Computer Science aug. 2025 - present</p>
                         <p>Bsc. Computer Engineering aug. 2022 - jun. 2025</p>
                     </div>
+                    <section className="experience-div" aria-labelledby="experience-heading">
+                        <h2 id="experience-heading">Work Experience</h2>
+                        {workExperience.length > 0 ? (
+                            <div className="experience-list">
+                                {workExperience.map((experience) => (
+                                    <article
+                                        className="experience-item"
+                                        key={`${experience.company}-${experience.role}-${experience.period}`}
+                                    >
+                                        <div className="experience-heading">
+                                            <h3>{experience.role}</h3>
+                                            <p className="experience-company">{experience.company}</p>
+                                        </div>
+                                        <p className="experience-meta">
+                                            {[experience.period, experience.location].filter(Boolean).join(" · ")}
+                                        </p>
+                                        {experience.summary && <p>{experience.summary}</p>}
+                                        {!!experience.highlights?.length && (
+                                            <ul>
+                                                {experience.highlights.map((highlight) => (
+                                                    <li key={highlight}>{highlight}</li>
+                                                ))}
+                                            </ul>
+                                        )}
+                                    </article>
+                                ))}
+                            </div>
+                        ) : (
+                            <p className="experience-empty">Work experience details will be added here soon.</p>
+                        )}
+                    </section>
                 </div>
             </section>
         </Element>
