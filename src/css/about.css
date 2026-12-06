@@ -40,6 +40,10 @@
     border-radius: 25px;
     padding: 16px;
     box-sizing: border-box;
+    transition:
+        background-color var(--theme-transition-duration) var(--theme-transition-easing),
+        color var(--theme-transition-duration) var(--theme-transition-easing),
+        box-shadow var(--theme-transition-duration) var(--theme-transition-easing);
 }
 
 .about-div h2{
@@ -66,7 +70,11 @@
     font-weight: 500;
     font-size: 0.9rem;
     white-space: nowrap;
-    transition: transform .15s ease, box-shadow .15s ease;
+    transition:
+        transform .15s ease,
+        box-shadow var(--theme-transition-duration) var(--theme-transition-easing),
+        background-color var(--theme-transition-duration) var(--theme-transition-easing),
+        color var(--theme-transition-duration) var(--theme-transition-easing);
     cursor: default;
 }
 
@@ -84,6 +92,10 @@
     overflow: hidden;
     padding: 16px;
     box-sizing: border-box;
+    transition:
+        background-color var(--theme-transition-duration) var(--theme-transition-easing),
+        color var(--theme-transition-duration) var(--theme-transition-easing),
+        box-shadow var(--theme-transition-duration) var(--theme-transition-easing);
 }
 
 .education-div p {
@@ -93,6 +105,88 @@
 
 .education-div h2 {
     background-color: var(--div-color);
+    transition:
+        background-color var(--theme-transition-duration) var(--theme-transition-easing),
+        color var(--theme-transition-duration) var(--theme-transition-easing);
+}
+
+.experience-div {
+    width: 100%;
+    max-width: 800px;
+    background-color: var(--div-color);
+    margin: 12px auto;
+    border-radius: 25px;
+    padding: 16px;
+    box-sizing: border-box;
+    transition:
+        background-color var(--theme-transition-duration) var(--theme-transition-easing),
+        color var(--theme-transition-duration) var(--theme-transition-easing),
+        box-shadow var(--theme-transition-duration) var(--theme-transition-easing);
+}
+
+.experience-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.experience-item {
+    padding: 16px;
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--accent-color);
+    border-radius: 14px;
+    background-color: var(--background-color);
+    transition:
+        background-color var(--theme-transition-duration) var(--theme-transition-easing),
+        border-color var(--theme-transition-duration) var(--theme-transition-easing),
+        color var(--theme-transition-duration) var(--theme-transition-easing),
+        box-shadow var(--theme-transition-duration) var(--theme-transition-easing);
+}
+
+.experience-heading h3,
+.experience-heading p,
+.experience-item p {
+    margin-top: 0;
+}
+
+.experience-heading h3 {
+    margin-bottom: 4px;
+    font-size: 1.15rem;
+}
+
+.experience-company {
+    margin-bottom: 0;
+    font-weight: 600;
+    color: var(--accent-color);
+    transition: color var(--theme-transition-duration) var(--theme-transition-easing);
+}
+
+.experience-div .experience-meta,
+.experience-div .experience-empty {
+    margin: 10px 0;
+    color: var(--muted-text-color);
+    font-size: 0.9rem;
+    transition: color var(--theme-transition-duration) var(--theme-transition-easing);
+}
+
+.experience-item > p:last-child {
+    margin-bottom: 0;
+}
+
+.experience-item ul {
+    margin-bottom: 0;
+    padding-left: 20px;
+}
+
+.experience-empty {
+    padding: 16px;
+    border: 1px dashed var(--border-color);
+    border-radius: 14px;
+    color: var(--muted-text-color);
+    transition:
+        background-color var(--theme-transition-duration) var(--theme-transition-easing),
+        border-color var(--theme-transition-duration) var(--theme-transition-easing),
+        color var(--theme-transition-duration) var(--theme-transition-easing);
 }
 
 /* Responsive breakpoints */
@@ -101,6 +195,7 @@
     .about-div h2 { font-size: 1.6em; }
     .skills-div { max-width: 600px; padding: 14px; }
     .education-div { max-width: 600px; padding: 12px; }
+    .experience-div { max-width: 600px; padding: 12px; }
 }
 
 @media (max-width: 600px) {
@@ -112,4 +207,6 @@
     .skill-item { font-size: 0.82rem; padding: 6px 10px; }
     .skills-list { gap: 8px; justify-content: center; }
     .education-div { padding: 10px; border-radius: 16px; }
+    .experience-div { padding: 10px; border-radius: 16px; }
+    .experience-item { padding: 12px; }
 }

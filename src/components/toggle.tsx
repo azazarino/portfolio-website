@@ -7,7 +7,7 @@ function Toggle() {
 
     return (
         <div className="toggle-container" onClick={toggleTheme} style={{ cursor: "pointer" }}>
-            <TbSunMoon size={24} color={isDarkMode ? "#f5f5f5" : "#121212"} />
+            <TbSunMoon size={24} color="var(--text-color)" />
         </div>
     );
 }
